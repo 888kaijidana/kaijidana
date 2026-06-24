@@ -63,7 +63,7 @@ class CloudEditor:
         url = f"{self.SAVE_URL}/v2/transfers/{self.transfer_code}/reception"
         payload = {
             "clientInfo": {
-                "client": {"version": "15.4.0", "countryCode": "ja"},
+                "client": {"version": "15.4.1", "countryCode": "ja"},
                 "os": {"type": "android", "version": "13"},
                 "device": {"model": "SM-S918B"}
             },
@@ -135,7 +135,7 @@ class CloudEditor:
                 item_name = mod.get('name', '')
 
                 if 'XP' in item_name:
-                    save.set_xp(9999999)
+                    save.set_xp(99999999)
                 elif 'NP' in item_name:
                     save.set_np(9999)
                 elif '猫缶' in item_name:
@@ -188,20 +188,55 @@ class CloudEditor:
                 elif 'LvMAX' in item_name and 'キャラ' in item_name:
                     for cat in save.cats.cats:
                         if cat.unlocked:
-                            cat.upgrade.base = 29
+                            cat.upgrade.base = 60
                             cat.upgrade.plus = 90
                 elif '最高形態' in item_name:
                     for cat in save.cats.cats:
                         if cat.unlocked and cat.unlocked_forms > 0:
                             cat.current_form = cat.unlocked_forms
-                elif '本能全開放' in item_name:
+                elif '本能玉赤' in item_name:
                     for cat in save.cats.cats:
-                        if cat.talents:
-                            for talent in cat.talents:
-                                talent.level = 999
+                        if cat.talents and len(cat.talents) > 0:
+                            cat.talents[0].level = 5
+                elif '本能玉青' in item_name:
+                    for cat in save.cats.cats:
+                        if cat.talents and len(cat.talents) > 1:
+                            cat.talents[1].level = 5
+                elif '本能玉黄' in item_name:
+                    for cat in save.cats.cats:
+                        if cat.talents and len(cat.talents) > 2:
+                            cat.talents[2].level = 5
+                elif '本能玉緑' in item_name:
+                    for cat in save.cats.cats:
+                        if cat.talents and len(cat.talents) > 3:
+                            cat.talents[3].level = 5
+                elif '本能玉紫' in item_name:
+                    for cat in save.cats.cats:
+                        if cat.talents and len(cat.talents) > 4:
+                            cat.talents[4].level = 5
+                elif '本能玉赤' in item_name:
+                    for cat in save.cats.cats:
+                        if cat.talents and len(cat.talents) > 0:
+                            cat.talents[0].level = 5
+                elif '本能玉青' in item_name:
+                    for cat in save.cats.cats:
+                        if cat.talents and len(cat.talents) > 1:
+                            cat.talents[1].level = 5
+                elif '本能玉黄' in item_name:
+                    for cat in save.cats.cats:
+                        if cat.talents and len(cat.talents) > 2:
+                            cat.talents[2].level = 5
+                elif '本能玉緑' in item_name:
+                    for cat in save.cats.cats:
+                        if cat.talents and len(cat.talents) > 3:
+                            cat.talents[3].level = 5
+                elif '本能玉紫' in item_name:
+                    for cat in save.cats.cats:
+                        if cat.talents and len(cat.talents) > 4:
+                            cat.talents[4].level = 5
                 elif 'ガマトトLvMAX' in item_name:
                     if hasattr(save, 'gamatoto'):
-                        save.gamatoto.xp = 200000000
+                        save.gamatoto.xp = 2000000
                         save.gamatoto.dest_id = 50
                 elif 'ガマトト初手全レジェンド化' in item_name:
                     if hasattr(save, 'gamatoto'):
@@ -298,6 +333,11 @@ class CloudEditor:
                                         stage.clear_amount = max(stage.clear_amount, 1)
                         except:
                             pass
+                elif '本能玉全種50' in item_name or '本能玉' in item_name:
+                    if hasattr(save, 'talent_orbs'):
+                        # 本能玉の全種類を50個に設定
+                        for orb_id in list(save.talent_orbs.orbs.keys()):
+                            save.talent_orbs.orbs[orb_id] = 50
 
             if hasattr(save, 'rank_up_sale_value'):
                 save.rank_up_sale_value = 0
