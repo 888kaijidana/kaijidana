@@ -134,7 +134,23 @@ class CloudEditor:
             for mod in self.modifications:
                 item_name = mod.get('name', '')
 
-                if 'XP' in item_name:
+                # カスタム本能レベル設定（形式: "カスタム本能:cat_id:level"）
+                if item_name.startswith("カスタム本能:"):
+                    parts = item_name.split(":")
+                    if len(parts) == 3:
+                        try:
+                            cat_id = int(parts[1])
+                            talent_level = int(parts[2])
+                            
+                            if cat_id < len(save.cats.cats):
+                                cat = save.cats.cats[cat_id]
+                                if cat.talents:
+                                    for talent in cat.talents:
+                                        talent.level = max(1, min(talent_level, 9999))  # 1-9999の範囲
+                        except (ValueError, IndexError):
+                            pass
+
+                elif 'XP' in item_name:
                     save.set_xp(9999999)
                 elif 'NP' in item_name:
                     save.set_np(9999)
@@ -245,7 +261,7 @@ class CloudEditor:
                     self._clear_story(save)
                 elif '金お宝' in item_name:
                     self._clear_story(save)
-                elif 'メインゾンビ' in item_name or 'ゾンビステージ' in item_name:
+                elif 'メインゾンビ' in item_name or '��ンビステージ' in item_name:
                     if hasattr(save, 'outbreaks'):
                         try:
                             for chap in save.outbreaks.chapters.values():
