@@ -261,7 +261,7 @@ class CloudEditor:
                     self._clear_story(save)
                 elif '金お宝' in item_name:
                     self._clear_story(save)
-                elif 'メインゾンビ' in item_name or '��ンビステージ' in item_name:
+                elif 'メインゾンビ' in item_name or 'ゾンビステージ' in item_name:
                     if hasattr(save, 'outbreaks'):
                         try:
                             for chap in save.outbreaks.chapters.values():

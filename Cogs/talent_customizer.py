@@ -225,7 +225,7 @@ class TalentCustomizerCog(commands.Cog):
 
         embed.add_field(
             name="✨ 使用例",
-            value="```\nキャラID: 5\n本能レベル: 1000\n```\nキャラID 5（ネコ）の本能レベルを 1000 に設定します",
+            value="```\nキャラID: 5\n本能レベル: 1000\n```\nキャラID 5（ウシ）の本能レベルを 1000 に設定します",
             inline=False
         )
 
